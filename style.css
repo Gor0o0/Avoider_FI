@@ -1,0 +1,290 @@
+body {
+    background: #151515;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+#menu, #settings, #library {
+    margin-top: 100px;
+}
+
+button {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+button:hover {
+    background: #555;
+}
+
+canvas {
+    background: #222;
+    display: block;
+    margin: 50px auto;
+}
+/* Контейнер настроек */
+#settings {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    background: #141414; /* чуть ярче */
+    padding: 20px 0;
+    border: 1px solid #333;
+}
+
+/* Прокручиваемая область */
+#settingsScroll {
+    max-height: 380px;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+/* СТИЛЬ СКРОЛЛА */
+#settingsScroll::-webkit-scrollbar {
+    width: 6px;
+}
+#settingsScroll::-webkit-scrollbar-track {
+    background: #111;
+}
+#settingsScroll::-webkit-scrollbar-thumb {
+    background: #444;
+}
+#settingsScroll::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
+/* Строка настройки */
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 320px;
+    margin: 12px auto;
+    padding: 12px 15px;
+    background: #181818;
+    border: 1px solid #444;
+    border-radius: 0; /* строго */
+}
+
+/* Цветовой input */
+.color-input {
+    width: 45px;
+    height: 45px;
+    border: none;
+    outline: 2px solid #555;
+    background: #000;
+    cursor: pointer;
+    border-radius: 0; /* строго */
+}
+
+/* Кнопки настроек */
+.settings-btn {
+    width: 320px;
+    margin: 12px auto;
+    padding: 14px;
+    font-size: 18px;
+    background: #222;
+    border: 1px solid #444;
+    cursor: pointer;
+    color: white;
+    border-radius: 0;
+}
+
+.settings-btn:hover {
+    background: #333;
+}
+
+/* Кнопка назад — фиксированная */
+.back-btn {
+    width: 320px;
+    padding: 14px;
+    font-size: 18px;
+    background: #551111;
+    border: 1px solid #aa3333;
+    color: white;
+    cursor: pointer;
+    border-radius: 0;
+
+    position: sticky;
+    bottom: 0;
+    margin-top: 10px;
+}
+
+/* Главный экран */
+#menu {
+    margin-top: 80px;
+    text-align: center;
+}
+
+/* Заголовок */
+.menu-title {
+    font-size: 42px;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    color: #e33;
+    text-shadow: 0 0 10px #600;
+}
+
+/* Контейнер кнопок */
+#menuButtons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Кнопки меню */
+.menu-btn {
+    width: 260px;
+    padding: 14px;
+    font-size: 20px;
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-btn:hover {
+    background: #333;
+}
+
+/* Библиотека */
+#library {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: center;
+    background: #141414;
+    padding: 20px 0;
+    border: 1px solid #333;
+}
+
+#libraryScroll {
+    max-height: 380px;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+/* Список заметок */
+.note-btn {
+    width: 320px;
+    margin: 10px auto;
+    padding: 12px;
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+    font-size: 16px;
+}
+
+.note-btn:hover {
+    background: #333;
+}
+
+/* Окно просмотра заметки */
+#noteViewer {
+    width: 90%;
+    max-width: 900px;
+    height: 80%;
+    margin: 40px auto;
+    display: flex;
+    background: #141414;
+    border: 1px solid #333;
+}
+
+/* Левая половина */
+#noteLeft {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333;
+    padding: 20px;
+}
+
+#noteTitle {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+#noteSubtitle {
+    opacity: 0.5;
+    margin-bottom: 20px;
+}
+
+#noteTextScroll {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Нижняя зона кнопки */
+#noteBackArea {
+    margin-top: 10px;
+}
+
+.divider {
+    height: 1px;
+    background: #555;
+    margin-bottom: 10px;
+}
+
+/* Правая половина */
+#noteRight {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#noteImageBox {
+    width: 80%;
+    aspect-ratio: 1 / 1; /* квадрат всегда квадрат */
+    border: 1px solid #444;
+    background: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /* отступы, чтобы картинка не касалась краёв */
+    overflow: hidden; /* запрещаем выход за рамки */
+}
+
+
+.note-image {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+/* Общий стиль скролла */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}

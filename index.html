@@ -1,0 +1,108 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Avoider</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menu">
+        <h1 class="menu-title">AVOIDER</h1>
+
+        <div id="menuButtons">
+            <button class="menu-btn" id="playBtn">Играть</button>
+            <button class="menu-btn" id="settingsBtn">Настройки</button>
+            <button class="menu-btn" id="libraryBtn">Библиотека</button>
+            <button class="menu-btn" id="authorBtn">Автор</button>
+            <button class="menu-btn" id="extrasBtn">Дополнительно</button>
+        </div>
+    </div>
+
+    <div id="gameContainer" style="display:none;">
+        <canvas id="game"></canvas>
+    </div>
+
+    <div id="settings" style="display:none;">
+
+        <h2>Настройки</h2>
+
+        <div id="settingsScroll">
+            <div class="setting-row">
+                <label>Цвет маленьких кубов</label>
+                <input type="color" id="smallColor" class="color-input" value="#FFA500">
+            </div>
+
+            <div class="setting-row">
+                <label>Цвет стандартных кубов</label>
+                <input type="color" id="standardColor" class="color-input" value="#FF0000">
+            </div>
+
+            <div class="setting-row">
+                <label>Цвет больших кубов</label>
+                <input type="color" id="bigColor" class="color-input" value="#8B0000">
+            </div>
+
+            <button id="resetDefaults" class="settings-btn">Сброс до заводских</button>
+            <button id="languagesBtn" class="settings-btn">Языки</button>
+            <button id="clearLibraryBtn" class="settings-btn">Очистить библиотеку</button>
+        </div>
+
+        <button id="backFromSettings" class="back-btn">Назад</button>
+    </div>
+
+
+
+    <div id="library" style="display:none;">
+
+        <h2>Библиотека</h2>
+
+        <div id="libraryScroll"></div>
+
+        <button id="backFromLibrary" class="back-btn">Назад</button>
+    </div>
+
+    <!-- Окно просмотра заметки -->
+    <div id="noteViewer" style="display:none;">
+        <div id="noteLeft">
+            <h2 id="noteTitle"></h2>
+            <div id="noteSubtitle"></div>
+
+            <div id="noteTextScroll"></div>
+
+            <div id="noteBackArea">
+                <div class="divider"></div>
+                <button id="closeNote" class="back-btn">Назад</button>
+            </div>
+        </div>
+
+        <div id="noteRight">
+            <div id="noteImageBox"></div>
+        </div>
+    </div>
+
+
+    <div id="gameOverScreen" style="
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,0.8);
+        display:none;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:28px;
+    ">
+        <div id="gameOverText">Game Over</div>
+        <div id="finalScore" style="margin:20px 0; font-size:22px;"></div>
+        <button id="restartBtn">Заново</button>
+        <button id="menuBtn">В меню</button>
+    </div>
+
+    <script src="menu.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
